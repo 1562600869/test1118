@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日语单词本 - 间隔复习</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>📚 日语单词本</h1>
+      <div class="review-badge">
+        <span class="badge-label">今日待复习</span>
+        <span class="badge-count" id="todayReviewCount">0</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="left-panel">
+        <section class="card add-form">
+          <h2>➕ 添加新单词</h2>
+          <form id="wordForm">
+            <div class="form-group">
+              <label for="japanese">日文（汉字/假名）</label>
+              <input type="text" id="japanese" required placeholder="例：日本語">
+            </div>
+            <div class="form-group">
+              <label for="kana">假名读音</label>
+              <input type="text" id="kana" required placeholder="例：にほんご">
+            </div>
+            <div class="form-group">
+              <label for="meaning">中文释义</label>
+              <input type="text" id="meaning" required placeholder="例：日语">
+            </div>
+            <div class="form-group">
+              <label for="pos">词性</label>
+              <select id="pos" required>
+                <option value="名词">名词</option>
+                <option value="动词">动词</option>
+                <option value="形容词">形容词</option>
+                <option value="副词">副词</option>
+                <option value="其他">其他</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">添加单词</button>
+          </form>
+        </section>
+
+        <section class="card chart-section">
+          <h2>📊 词性分布</h2>
+          <div class="chart-container">
+            <canvas id="pieChart" width="280" height="280"></canvas>
+          </div>
+          <div id="chartLegend" class="chart-legend"></div>
+        </section>
+      </div>
+
+      <div class="right-panel">
+        <section class="card review-section">
+          <div class="section-header">
+            <h2>🎯 复习模式</h2>
+            <button id="startReviewBtn" class="btn btn-secondary">开始复习</button>
+          </div>
+          <div id="reviewArea" class="review-area hidden">
+            <div class="review-progress">
+              <span id="reviewProgress">0 / 0</span>
+            </div>
+            <div class="review-card" id="reviewCard">
+              <div class="review-word" id="reviewWord"></div>
+              <div class="review-kana hidden" id="reviewKana"></div>
+              <div class="review-meaning hidden" id="reviewMeaning"></div>
+              <button class="btn-reveal" id="revealAnswer">显示答案</button>
+            </div>
+            <div class="rating-buttons hidden" id="ratingButtons">
+              <button class="rating-btn rating-1" data-rating="1">😰 不认识<br><small>7天后</small></button>
+              <button class="rating-btn rating-2" data-rating="2">🤔 有点印象<br><small>3天后</small></button>
+              <button class="rating-btn rating-3" data-rating="3">😊 已掌握<br><small>明天</small></button>
+            </div>
+          </div>
+          <div id="noReview" class="no-review">
+            <p>🎉 今日没有待复习单词</p>
+            <p class="subtext">继续添加新单词吧！</p>
+          </div>
+          <div id="reviewComplete" class="review-complete hidden">
+            <p>🎊 今日复习完成！</p>
+            <button class="btn btn-secondary" id="backToList">返回列表</button>
+          </div>
+        </section>
+
+        <section class="card word-list-section">
+          <div class="section-header">
+            <h2>📝 单词列表</h2>
+            <select id="filterPos" class="filter-select">
+              <option value="all">全部词性</option>
+              <option value="名词">名词</option>
+              <option value="动词">动词</option>
+              <option value="形容词">形容词</option>
+              <option value="副词">副词</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div id="wordList" class="word-list"></div>
+          <div id="emptyList" class="empty-list hidden">
+            <p>还没有添加单词</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
